@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín 💖</title>
+<style>
+body{
+  background:#ffd6e0;
+  font-family: Arial, sans-serif;
+  text-align:center;
+  padding-top:60px;
+}
+h1{font-size:32px;}
+button{
+  padding:15px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  margin:10px;
+  cursor:pointer;
+}
+#si{background:#ff4d6d;color:white;}
+#no{background:#e0e0e0;position:absolute;}
+#msg{font-size:20px;margin-top:20px;}
+</style>
+</head>
+
+<body>
+
+<h1>¿Quieres ser mi San Valentín? 💖✨</h1>
+
+<button onclick="playMusic()">🎶 Toca aquí primero</button><br><br>
+
+<button id="si">Sí 💘</button>
+<button id="no">No 🙄</button>
+
+<p id="msg"></p>
+
+<audio id="musica" loop>
+  <source src="https://dl.dropboxusercontent.com/scl/fi/1p6z5r0k9wqk7v8w0c3u0/morat-de-cero.mp3?rlkey=example&dl=0" type="audio/mpeg">
+</audio>
+
+<script>
+const frases = [
+ "¿Seguraaa? 🥺",
+ "Piénsalo bien 😏",
+ "No seas mala 😘",
+ "Ándale di que sí 💖",
+ "Yo sé que quieres 😌"
+];
+
+let i = 0;
+
+document.getElementById("no").addEventListener("click", ()=>{
+  const btn = document.getElementById("no");
+  btn.style.top = Math.random()*400 + "px";
+  btn.style.left = Math.random()*300 + "px";
+  document.getElementById("msg").innerText = frases[i % frases.length];
+  i++;
+});
+
+document.getElementById("si").addEventListener("click", ()=>{
+  document.getElementById("msg").innerText = "Entonces ya es mío este 14 💐💖";
+});
+
+function playMusic(){
+  document.getElementById("musica").play();
+}
+</script>
+
+</body>
+</html>
